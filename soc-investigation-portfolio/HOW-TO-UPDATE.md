@@ -47,18 +47,10 @@ Open the top-level `README.md` and add a row to the **Investigations** table. Ex
 
 Use the actual investigation title, folder path, summary, and verdict. Do not copy the example verdict automatically.
 
-## 5. Upload to GitHub using the website
-
-1. Create a new GitHub repository named `soc-investigation-portfolio`.
-2. Download and extract this ZIP file on your computer.
-3. Open the new repository and choose **Add file → Upload files**.
-4. Upload the extracted files and folders, preserving their directory structure.
-5. Enter a commit message, such as `Add SOC investigation portfolio`.
-6. Commit the changes.
 
 For future cases, upload the new investigation folder and the updated top-level `README.md`. If browser upload does not preserve folders as expected, create the folders in the GitHub interface or use GitHub Desktop.
 
-## 6. Before publishing
+## 5. Before publishing
 
 - [ ] The alert details and timestamps match the source evidence.
 - [ ] Findings are supported by evidence.
