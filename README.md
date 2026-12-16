@@ -2,11 +2,12 @@
 
 Welcome to my SOC Level 1 investigation portfolio. This repository documents my hands-on practice in security alert triage, log analysis, threat intelligence research, and incident investigation using cybersecurity training platforms.
 
+
 ## Investigation Reports
 
-| Case | Alert | Severity | Verdict |
-|---|---|---|---|
-| SOC325 | Unauthorized Cloud Region Access Attempt Detected | Low | True Positive |
+| Case | Alert | Severity | Verdict | Report |
+|---|---|---|---|---|
+| SOC325 | Unauthorized Cloud Region Access Attempt Detected | Low | True Positive | [View Investigation](soc-investigation-portfolio/investigations/SOC325-unauthorized-cloud-region-access/README.md) |
 
 ### Featured Investigation: SOC325
 
