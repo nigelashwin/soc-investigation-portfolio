@@ -1,41 +1,48 @@
 # SOC L1 Investigation Portfolio
 
-Welcome to my SOC Level 1 investigation portfolio. This repository documents my hands-on practice in security alert triage, log analysis, threat intelligence research, and incident investigation using cybersecurity training platforms.
-
+Welcome to my SOC Level 1 investigation portfolio. This repository documents my hands-on practice in alert triage, log and endpoint analysis, threat intelligence research, and incident investigation using cybersecurity training platforms.
 
 ## Investigation Reports
 
-| Case | Alert | Severity | Verdict | Report |
-|---|---|---|---|---|
-| SOC325 | Unauthorized Cloud Region Access Attempt Detected | Low | True Positive | [View Investigation](soc-investigation-portfolio/investigations/SOC325-unauthorized-cloud-region-access/README.md) |
+| Case | Alert | Type | Severity | Verdict | Compromise | Report |
+|---|---|---|---|---|---|---|
+| SOC335 | CVE-2024-49138 Exploitation Detected | Privilege Escalation | Medium | True Positive | Confirmed | [View](soc-investigation-portfolio/investigations/SOC335%20%E2%80%94%20CVE-2024-49138%20Exploitation%20Detected/README.md) |
+| SOC325 | Unauthorized Cloud Region Access Attempt Detected | Web Attack | Low | True Positive | Not confirmed | [View](soc-investigation-portfolio/investigations/SOC325-unauthorized-cloud-region-access/README.md) |
 
-### Featured Investigation: SOC325
+## Featured Investigation: SOC335
 
-**Platform:** LetsDefend  
-**Alert:** Unauthorized Cloud Region Access Attempt Detected  
-**Event ID:** 303
+**CVE-2024-49138 Exploitation Detected**  
+**Platform:** LetsDefend | **Event ID:** 313 | **Device action:** Allowed
 
-The investigation examined repeated login attempts from a cloud-hosted IP address. Firewall logs showed the requests were blocked, proxy logs returned HTTP 403, and the reviewed authentication logs contained no successful login from the source IP.
+This investigation examined a suspected privilege escalation on a Windows host.
 
-**Outcome:** The alert was classified as a True Positive because the activity matched the detection rule. No account compromise was confirmed from the evidence reviewed.
+- **Access:** Failed RDP logins from an external IP were followed by a successful logon from the same address.
+- **Execution:** PowerShell downloaded a password-protected archive, extracted it and launched `svohost.exe`.
+- **Analysis:** The file hash matched the alert, and VirusTotal described behaviour consistent with CVE-2024-49138 exploitation.
+- **Escalation of privilege:** PowerShell was then recorded running as `NT AUTHORITY\SYSTEM` with `svohost.exe` as its parent.
 
-[**Read the full SOC325 investigation →**](soc-investigation-portfolio/investigations/SOC325-unauthorized-cloud-region-access/README.md)
+**Outcome:** True Positive with host compromise confirmed. Escalation to SOC L2 and host containment were recommended. The link in time between the RDP logon and the endpoint activity remains unconfirmed because log time zones were not verified.
+
+[**Read the full SOC335 investigation →**](soc-investigation-portfolio/investigations/SOC335%20%E2%80%94%20CVE-2024-49138%20Exploitation%20Detected/README.md)
 
 ## Skills Practised
 
-- Security alert triage and validation
-- Firewall, proxy, and authentication log analysis
-- IP address threat intelligence research
-- MITRE ATT&CK technique mapping
-- Evidence-based investigation and verdict documentation
-- Escalation decisions and recommended security actions
+| Area | Skills |
+|---|---|
+| Alert triage | Alert validation, verdict classification, escalation decisions |
+| Log analysis | Firewall, proxy and authentication logs, including RDP logon events |
+| Endpoint investigation | Process relationships, PowerShell command history, network activity review |
+| Threat intelligence | IP reputation lookups, file hash analysis, CVE research |
+| Reporting | MITRE ATT&CK mapping, evidence-based documentation, response recommendations |
+
+**Tools used:** LetsDefend, VirusTotal, Cisco Talos
 
 ## Repository Structure
 
-- `soc-investigation-portfolio/` — investigation reports, screenshots, and portfolio documentation.
+- `soc-investigation-portfolio/investigations/`: one folder per case, each with its report and screenshots.
 
 ## About This Portfolio
 
-This portfolio is part of my ongoing development towards a SOC Analyst L1 role. The investigations are based on cybersecurity training exercises and are intended to demonstrate my analytical process, documentation, and security investigation skills.
+This portfolio is part of my ongoing development towards a SOC Analyst L1 role. The investigations are based on cybersecurity training exercises and are intended to demonstrate my analytical process, documentation and investigation skills.
 
 *Training and lab investigations do not represent real-world incident response engagements.*
